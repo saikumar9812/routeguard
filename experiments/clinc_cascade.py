@@ -13,7 +13,6 @@ from routeguard import evaluate_cascade, fit_threshold  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD, RESULTS = ROOT / "build", ROOT / "results"
-LLM_COST_USD = 0.2273
 INK, MUTED, GRID, BLUE, ORANGE = "#191919", "#666666", "#e6e6e6", "#257de0", "#f47230"
 
 
@@ -30,19 +29,19 @@ def load():
 def main() -> None:
     labels, d, llm = load()
     conf, small, y = d["conf_test"], d["pred_test"], d["y_test"]
-    per_query = LLM_COST_USD / len(y)
+    per_query = 1.0
     oos = labels.index("oos")
     out = {
         "llm_only_accuracy": float(np.mean(llm == y)),
         "small_only_accuracy": float(np.mean(small == y)),
-        "llm_cost_per_1k_queries_usd": per_query * 1000,
         "oos_recall": {"llm": float(np.mean(llm[y == oos] == oos)), "small": float(np.mean(small[y == oos] == oos))},
         "official_split": [],
         "recalibrated": [],
     }
     for a in (0.01, 0.02, 0.03, 0.05):
         t = fit_threshold(d["conf_cal"], d["pred_cal"] == d["y_cal"], alpha=a, delta=0.1)
-        out["official_split"].append({"alpha": a, **evaluate_cascade(conf, small, llm, y, t, 0.0, per_query)})
+        r = evaluate_cascade(conf, small, llm, y, t, 0.0, per_query)
+        out["official_split"].append({"alpha": a, **{k: v for k, v in r.items() if "cost" not in k}})
         rng, res = np.random.default_rng(0), []
         for _ in range(200):
             idx = rng.permutation(len(y))

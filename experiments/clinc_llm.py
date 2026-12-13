@@ -11,7 +11,7 @@ from botocore.exceptions import ClientError
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / "build"
-MODEL_ID, PRICE_KEY = "amazon.nova-lite-v1:0", "NovaLite"
+MODEL_ID = "amazon.nova-lite-v1:0"
 session = boto3.Session(region_name="us-east-1")
 runtime = session.client("bedrock-runtime")
 labels = json.loads((BUILD / "clinc_labels.json").read_text())
@@ -22,13 +22,6 @@ SYSTEM = [{"text": (
     "If the message does not clearly match any intent, answer oos.\n" + "\n".join(labels)
 )}]
 
-
-def price_per_1k(usage_suffix: str) -> float:
-    pricing = session.client("pricing")
-    filters = [{"Type": "TERM_MATCH", "Field": "regionCode", "Value": "us-east-1"}, {"Type": "TERM_MATCH", "Field": "usagetype", "Value": f"USE1-{PRICE_KEY}-{usage_suffix}"}]
-    product = json.loads(pricing.get_products(ServiceCode="AmazonBedrock", Filters=filters, MaxResults=1)["PriceList"][0])
-    term = next(iter(product["terms"]["OnDemand"].values()))
-    return float(next(iter(term["priceDimensions"].values()))["pricePerUnit"]["USD"])
 
 
 def classify(i: int) -> dict:
@@ -57,8 +50,7 @@ def main(limit: int | None = None) -> None:
                 print(f"  {n}/{len(todo)}", flush=True)
     rows = [json.loads(line) for line in out_path.read_text().splitlines()]
     tin, tout = sum(r["in"] for r in rows), sum(r["out"] for r in rows)
-    pin, pout = price_per_1k("input-tokens"), price_per_1k("output-tokens")
-    print(f"{len(rows)} classified; {tin} input + {tout} output tokens; cost = {tin}/1000*{pin} + {tout}/1000*{pout} = ${tin / 1000 * pin + tout / 1000 * pout:.4f}")
+    print(f"{len(rows)} classified; {tin} input + {tout} output tokens")
 
 
 if __name__ == "__main__":

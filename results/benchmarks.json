@@ -1,0 +1,92 @@
+{
+  "banking77:nova-lite": {
+    "dataset": "banking77",
+    "llm": "nova-lite",
+    "intents": 77,
+    "test_queries": 3080,
+    "small_only_accuracy": 0.9071428571428571,
+    "llm_only_accuracy": 0.6961038961038961,
+    "input_tokens": 1798406,
+    "output_tokens": 20695,
+    "cascade": [
+      {
+        "alpha": 0.01,
+        "deferral_rate": 0.32054545454545463,
+        "accuracy": 0.8471980519480519,
+        "small_error_on_accepted": 0.006928571428571431
+      },
+      {
+        "alpha": 0.02,
+        "deferral_rate": 0.21422077922077926,
+        "accuracy": 0.8775324675324676,
+        "small_error_on_accepted": 0.01510714285714286
+      },
+      {
+        "alpha": 0.05,
+        "deferral_rate": 0.09836688311688313,
+        "accuracy": 0.9026168831168832,
+        "small_error_on_accepted": 0.04198051948051948
+      }
+    ]
+  },
+  "hwu64:nova-lite": {
+    "dataset": "hwu64",
+    "llm": "nova-lite",
+    "intents": 68,
+    "test_queries": 5122,
+    "small_only_accuracy": 0.8721202655212807,
+    "llm_only_accuracy": 0.7057789925810231,
+    "input_tokens": 1850831,
+    "output_tokens": 23994,
+    "cascade": [
+      {
+        "alpha": 0.01,
+        "deferral_rate": 0.4145763373682155,
+        "accuracy": 0.8056657555642326,
+        "small_error_on_accepted": 0.0073916438891058174
+      },
+      {
+        "alpha": 0.02,
+        "deferral_rate": 0.3146075751659508,
+        "accuracy": 0.8270343615775088,
+        "small_error_on_accepted": 0.016093322920734086
+      },
+      {
+        "alpha": 0.05,
+        "deferral_rate": 0.16241897696212415,
+        "accuracy": 0.8598340491995314,
+        "small_error_on_accepted": 0.04400234283483014
+      }
+    ]
+  },
+  "clinc150:nova-micro": {
+    "dataset": "clinc150",
+    "llm": "nova-micro",
+    "intents": 151,
+    "test_queries": 5500,
+    "small_only_accuracy": 0.7983636363636364,
+    "llm_only_accuracy": 0.684,
+    "input_tokens": 3702513,
+    "output_tokens": 20760,
+    "cascade": [
+      {
+        "alpha": 0.01,
+        "deferral_rate": 0.4695581818181819,
+        "accuracy": 0.8363945454545454,
+        "small_error_on_accepted": 0.007750909090909091
+      },
+      {
+        "alpha": 0.02,
+        "deferral_rate": 0.35312181818181815,
+        "accuracy": 0.8729945454545454,
+        "small_error_on_accepted": 0.01681272727272727
+      },
+      {
+        "alpha": 0.05,
+        "deferral_rate": 0.24432545454545454,
+        "accuracy": 0.8874527272727272,
+        "small_error_on_accepted": 0.044121818181818186
+      }
+    ]
+  }
+}
