@@ -4,6 +4,8 @@ Let a cheap model answer **only when its error is statistically guaranteed**, an
 
 ![Accuracy vs share of queries sent to the LLM](results/cascade_accuracy_vs_llm_share.png)
 
+Write-up: [Send a third of your queries to the LLM and beat it on accuracy](https://medium.com/@saikumar98125/send-a-third-of-your-queries-to-the-llm-and-beat-it-on-accuracy-95497fc4b1f7) (Medium).
+
 ## The idea
 
 A small classifier is fast and nearly free, but sometimes wrong. An LLM is better on hard cases, but costs money on every call. `routeguard` picks a confidence threshold so that, with probability at least `1 - delta`, the small model's errors on the queries it keeps stay at or below a target `alpha`:
