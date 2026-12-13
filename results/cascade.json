@@ -1,7 +1,6 @@
 {
   "llm_only_accuracy": 0.8067272727272727,
   "small_only_accuracy": 0.7983636363636364,
-  "llm_cost_per_1k_queries_usd": 0.04132727272727273,
   "oos_recall": {
     "llm": 0.847,
     "small": 0.245
@@ -14,9 +13,7 @@
       "accuracy": 0.896,
       "small_only_accuracy": 0.7983636363636364,
       "llm_only_accuracy": 0.8067272727272727,
-      "small_error_on_accepted": 0.01309090909090909,
-      "cost": 0.0859194,
-      "llm_only_cost": 0.22730000000000003
+      "small_error_on_accepted": 0.01309090909090909
     },
     {
       "alpha": 0.02,
@@ -25,9 +22,7 @@
       "accuracy": 0.9027272727272727,
       "small_only_accuracy": 0.7983636363636364,
       "llm_only_accuracy": 0.8067272727272727,
-      "small_error_on_accepted": 0.028363636363636365,
-      "cost": 0.0668262,
-      "llm_only_cost": 0.22730000000000003
+      "small_error_on_accepted": 0.028363636363636365
     },
     {
       "alpha": 0.03,
@@ -36,9 +31,7 @@
       "accuracy": 0.9018181818181819,
       "small_only_accuracy": 0.7983636363636364,
       "llm_only_accuracy": 0.8067272727272727,
-      "small_error_on_accepted": 0.038,
-      "cost": 0.05913932727272728,
-      "llm_only_cost": 0.22730000000000003
+      "small_error_on_accepted": 0.038
     },
     {
       "alpha": 0.05,
@@ -47,9 +40,7 @@
       "accuracy": 0.8945454545454545,
       "small_only_accuracy": 0.7983636363636364,
       "llm_only_accuracy": 0.8067272727272727,
-      "small_error_on_accepted": 0.060909090909090906,
-      "cost": 0.046369200000000006,
-      "llm_only_cost": 0.22730000000000003
+      "small_error_on_accepted": 0.060909090909090906
     }
   ],
   "recalibrated": [
