@@ -12,6 +12,16 @@ routeguard doesn't guess. You pick the error you can live with, say 2%. It picks
 
 Read the story: [Send a third of your queries to the LLM and beat it on accuracy](https://medium.com/@saikumar98125/send-a-third-of-your-queries-to-the-llm-and-beat-it-on-accuracy-95497fc4b1f7).
 
+## Why I built it
+
+Sending every classification call to an LLM is a common default, and builders are pushing back:
+
+- r/LLMDevs: [Stop Using LLMs for Simple Classification](https://www.reddit.com/r/LLMDevs/comments/1mle65k/stop_using_llms_for_simple_classification_built/)
+- r/learnmachinelearning: [Intent Classification vs LLM Routing: I Tested Both](https://www.reddit.com/r/learnmachinelearning/comments/1nlv26z/intent_classification_vs_llm_routing_i_tested/)
+- AWS is moving the same way: Amazon Bedrock smart routing, announced at re:Invent 2026, picks a model for each request based on its difficulty ([roundup](https://builder.aws.com/content/3N3PVa47UnpL8pInbvTXC1Cb8CG/aws-reinvent-2026-every-ai-update-from-chips-to-agents))
+
+routeguard adds the piece routing usually lacks: a guarantee on the error.
+
 ## What I found
 
 I tested it on three intent benchmarks with two Amazon Bedrock models. The small model is TF-IDF plus logistic regression, 0.07 ms per query on a laptop.
