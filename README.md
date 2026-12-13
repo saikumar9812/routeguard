@@ -14,13 +14,11 @@ Read the story: [Send a third of your queries to the LLM and beat it on accuracy
 
 ## Why I built it
 
-Sending every classification call to an LLM is a common default, and builders are pushing back:
+Builders are saying it out loud. One r/LLMDevs thread is called [Stop Using LLMs for Simple Classification](https://www.reddit.com/r/LLMDevs/comments/1mle65k/stop_using_llms_for_simple_classification_built/). Another, on r/learnmachinelearning, put [intent classification against LLM routing](https://www.reddit.com/r/learnmachinelearning/comments/1nlv26z/intent_classification_vs_llm_routing_i_tested/) head to head.
 
-- r/LLMDevs: [Stop Using LLMs for Simple Classification](https://www.reddit.com/r/LLMDevs/comments/1mle65k/stop_using_llms_for_simple_classification_built/)
-- r/learnmachinelearning: [Intent Classification vs LLM Routing: I Tested Both](https://www.reddit.com/r/learnmachinelearning/comments/1nlv26z/intent_classification_vs_llm_routing_i_tested/)
-- AWS is moving the same way: Amazon Bedrock smart routing, announced at re:Invent 2026, picks a model for each request based on its difficulty ([roundup](https://builder.aws.com/content/3N3PVa47UnpL8pInbvTXC1Cb8CG/aws-reinvent-2026-every-ai-update-from-chips-to-agents))
+AWS is moving the same way. At re:Invent 2026 it announced [smart routing for Amazon Bedrock](https://builder.aws.com/content/3N3PVa47UnpL8pInbvTXC1Cb8CG/aws-reinvent-2026-every-ai-update-from-chips-to-agents), which picks a model for each request based on how hard it is.
 
-routeguard adds the piece routing usually lacks: a guarantee on the error.
+What routing usually lacks is a promise. How often will the small model be wrong? routeguard answers that before you ship.
 
 ## What I found
 
