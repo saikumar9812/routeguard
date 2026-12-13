@@ -1,0 +1,85 @@
+{
+  "llm_only_accuracy": 0.8067272727272727,
+  "small_only_accuracy": 0.7983636363636364,
+  "llm_cost_per_1k_queries_usd": 0.04132727272727273,
+  "oos_recall": {
+    "llm": 0.847,
+    "small": 0.245
+  },
+  "official_split": [
+    {
+      "alpha": 0.01,
+      "threshold": 0.8370182953994754,
+      "deferral_rate": 0.378,
+      "accuracy": 0.896,
+      "small_only_accuracy": 0.7983636363636364,
+      "llm_only_accuracy": 0.8067272727272727,
+      "small_error_on_accepted": 0.01309090909090909,
+      "cost": 0.0859194,
+      "llm_only_cost": 0.22730000000000003
+    },
+    {
+      "alpha": 0.02,
+      "threshold": 0.6603033559325067,
+      "deferral_rate": 0.294,
+      "accuracy": 0.9027272727272727,
+      "small_only_accuracy": 0.7983636363636364,
+      "llm_only_accuracy": 0.8067272727272727,
+      "small_error_on_accepted": 0.028363636363636365,
+      "cost": 0.0668262,
+      "llm_only_cost": 0.22730000000000003
+    },
+    {
+      "alpha": 0.03,
+      "threshold": 0.5657004394931247,
+      "deferral_rate": 0.2601818181818182,
+      "accuracy": 0.9018181818181819,
+      "small_only_accuracy": 0.7983636363636364,
+      "llm_only_accuracy": 0.8067272727272727,
+      "small_error_on_accepted": 0.038,
+      "cost": 0.05913932727272728,
+      "llm_only_cost": 0.22730000000000003
+    },
+    {
+      "alpha": 0.05,
+      "threshold": 0.40055046887482354,
+      "deferral_rate": 0.204,
+      "accuracy": 0.8945454545454545,
+      "small_only_accuracy": 0.7983636363636364,
+      "llm_only_accuracy": 0.8067272727272727,
+      "small_error_on_accepted": 0.060909090909090906,
+      "cost": 0.046369200000000006,
+      "llm_only_cost": 0.22730000000000003
+    }
+  ],
+  "recalibrated": [
+    {
+      "alpha": 0.01,
+      "deferral_rate": 0.4695581818181819,
+      "accuracy": 0.8802545454545455,
+      "small_error_on_accepted": 0.007750909090909091,
+      "exceed_rate": 0.16
+    },
+    {
+      "alpha": 0.02,
+      "deferral_rate": 0.35312181818181815,
+      "accuracy": 0.89888,
+      "small_error_on_accepted": 0.01681272727272727,
+      "exceed_rate": 0.135
+    },
+    {
+      "alpha": 0.03,
+      "deferral_rate": 0.3040927272727273,
+      "accuracy": 0.9028418181818181,
+      "small_error_on_accepted": 0.025840000000000002,
+      "exceed_rate": 0.16
+    },
+    {
+      "alpha": 0.05,
+      "deferral_rate": 0.24432545454545454,
+      "accuracy": 0.8991109090909092,
+      "small_error_on_accepted": 0.044121818181818186,
+      "exceed_rate": 0.145
+    }
+  ]
+}
